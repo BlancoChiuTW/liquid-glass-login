@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0b0e1d">
+<title>天機閣 · 登入</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;600;700&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- SVG 液態折射 filter：feTurbulence 產生雜訊 → feDisplacementMap 用雜訊扭曲背景 -->
+<svg class="defs" aria-hidden="true">
+  <filter id="liquid">
+    <feTurbulence type="fractalNoise" baseFrequency="0.012 0.02" numOctaves="2" seed="7" result="noise"/>
+    <feDisplacementMap in="SourceGraphic" in2="noise" scale="36" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+
+<!-- 發光背景：三顆 aurora blob + 星空 -->
+<div class="sky" aria-hidden="true">
+  <div class="blob blob-a"></div>
+  <div class="blob blob-b"></div>
+  <div class="blob blob-c"></div>
+  <div class="stars" id="stars"></div>
+</div>
+
+<main class="stage">
+
+  <!-- 緩慢旋轉的星環，墊在玻璃卡後面給折射用 -->
+  <div class="ring" aria-hidden="true"></div>
+
+  <section class="glass-card" id="card">
+    <div class="glare" aria-hidden="true"></div>
+
+    <header class="brand">
+      <div class="sigil" aria-hidden="true">
+        <span class="sigil-ring"></span>
+        <span class="sigil-char">玄</span>
+      </div>
+      <h1 class="brand-name">天機閣</h1>
+      <p class="brand-sub">觀星 · 問卦 · 知命</p>
+    </header>
+
+    <form class="form" onsubmit="return false">
+      <label class="field">
+        <span class="field-label">手機或信箱</span>
+        <input type="text" inputmode="email" placeholder="輸入你的手機或信箱" autocomplete="username">
+      </label>
+
+      <label class="field">
+        <span class="field-label">密碼</span>
+        <input type="password" placeholder="輸入密碼" autocomplete="current-password">
+      </label>
+
+      <div class="row">
+        <label class="remember">
+          <input type="checkbox" checked>
+          <span class="box"></span>
+          記住我
+        </label>
+        <a class="link" href="#">忘記密碼</a>
+      </div>
+
+      <button class="cta" type="submit">
+        <span>開啟天機</span>
+      </button>
+
+      <div class="divider"><span>或以星辰之名</span></div>
+
+      <div class="alts">
+        <button type="button" class="alt">紫微登入</button>
+        <button type="button" class="alt">八字登入</button>
+      </div>
+
+      <p class="foot-hint">還沒有命盤？<a class="link" href="#">立即排盤</a></p>
+    </form>
+  </section>
+
+  <p class="demo-note">液態玻璃 UI 技術展示 · 純 CSS + 原生 JS</p>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
